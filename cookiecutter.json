@@ -1,0 +1,17 @@
+{
+    "project_name": "FastAPI 3-tier",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
+    "app_name": "app",
+    "author_name": "zion",
+    "author_email": "0o0w0d@gmail.com",
+    "version": "0.1.0",
+    "description": "A FastAPI application with 3-tier architecture (API -> Service -> Repository)",
+    "python_version": ["3.11", "3.12", "3.13"],
+    "database_type": ["sqlite", "postgresql", "mysql", "mongodb"],
+    "license": ["MIT", "Apache-2.0", "BSD-3-Clause", "GPL-3.0"],
+    "package_manager": ["uv", "pip"],
+    "use_async": "y",
+    "include_docker": "y",
+    "include_ci": "y",
+    "include_pre_commit": "y"
+}

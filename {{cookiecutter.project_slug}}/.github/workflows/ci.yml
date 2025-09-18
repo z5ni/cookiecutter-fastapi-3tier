@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out the codes
+        uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        run: uv python install {{cookiecutter.python_version}}
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Run quality checks
+        run: ./scripts/check.sh
+
+  test:
+    runs-on: ubuntu-22.04
+    env:
+      LOG_LEVEL: DEBUG
+
+    steps:
+      - name: Check out the codes
+        uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        run: uv python install {{cookiecutter.python_version}}
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Run Pytest
+        run: |
+          uv run coverage run -m pytest --asyncio-mode=auto
+          uv run coverage report -m
+          uv run coverage html
